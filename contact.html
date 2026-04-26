@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — VoltRide</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- EMAILJS -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <script>
+    (function () {
+      emailjs.init("d3B367YDA-ZFnuTnT");
+    })();
+  </script>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo"><span class="logo-mark">⚡</span> VOLTRIDE</a>
+
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="bikes.html">Bikes</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+    </nav>
+
+    <a href="bikes.html" class="btn btn-primary">Shop Now</a>
+  </div>
+</header>
+
+<!-- CONTENT -->
+<div class="container">
+
+  <div class="page-head">
+    <span class="eyebrow">Get in Touch</span>
+    <h1>Let’s talk.</h1>
+    <p>Send us a message and we’ll respond as soon as possible.</p>
+  </div>
+
+  <div class="contact-grid">
+
+    <!-- LEFT INFO -->
+    <div style="display:flex; flex-direction:column; gap:16px;">
+
+      <div class="contact-card">
+        <div class="contact-icon">✉</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value">hellovoltride@gmail.com</div>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-value">09823561471</div>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Workshop</div>
+          <div class="contact-value">Malaybalay City, Bukidnon</div>
+        </div>
+      </div>
+
+      <!-- FACEBOOK -->
+      <div style="display:flex; align-items:center; gap:16px; margin-top:10px;">
+
+        <img src="pic4.jpg"
+             alt="VoltRide"
+             style="width:80px; height:auto; object-fit:contain;" />
+
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <div style="font-weight:600;">VoltRide Official</div>
+
+          <a href="https://www.facebook.com/share/1KwkGGZpLw/?mibextid=qi2Omg"
+             target="_blank"
+             style="padding:10px 14px; background:#1877F2; color:#fff; text-decoration:none; border-radius:8px; width:fit-content;">
+            Facebook Page
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- FORM -->
+    <form class="contact-form" id="contactForm">
+
+      <div class="field">
+        <label>Full Name</label>
+        <input type="text" name="name" placeholder="Enter your full name" required />
+      </div>
+
+      <div class="field">
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="example@gmail.com" required />
+      </div>
+
+      <!-- BIKE MODEL (TITLE → EMAILJS) -->
+      <div class="field">
+        <label>Bike Model</label>
+        <select name="title" required style="width:100%; padding:12px;">
+          <option value="">Select a model</option>
+          <option value="Urban Glide — ₱139,000">Urban Glide — ₱139,000</option>
+          <option value="Trail Storm — ₱219,000">Trail Storm — ₱219,000</option>
+          <option value="Fold X — ₱99,000">Fold X — ₱99,000</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Message</label>
+        <textarea name="message" rows="6" placeholder="Write your message here..." required></textarea>
+      </div>
+
+      <!-- CAPTCHA -->
+      <div class="field">
+        <label id="captchaQuestion">Loading CAPTCHA...</label>
+        <input type="number" id="captchaInput" placeholder="Enter answer" required />
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width:100%;">
+        Send Message
+      </button>
+
+    </form>
+
+  </div>
+</div>
+
+<!-- SCRIPT -->
+<script>
+let a = Math.floor(Math.random() * 10 + 1);
+let b = Math.floor(Math.random() * 10 + 1);
+let result = a + b;
+
+document.getElementById("captchaQuestion").innerText =
+  `Solve: ${a} + ${b} = ?`;
+
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  let user = document.getElementById("captchaInput").value;
+
+  if (parseInt(user) !== result) {
+    alert("Wrong CAPTCHA. Try again.");
+    return;
+  }
+
+  emailjs.sendForm(
+    "template_lnror9t",
+    "template_una6nc5",
+    this
+  ).then(() => {
+    alert("Message sent successfully to VoltRide!");
+    this.reset();
+    location.reload();
+  }).catch((error) => {
+    alert("Failed to send message.");
+    console.log(error);
+  });
+
+});
+</script>
+
+</body>
+</html>
+<footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo"><span class="logo-mark">⚡</span> VOLTRIDE</div>
+          <p class="tagline">Premium electric bikes built to outlast the ride.</p>
+        </div>
+        <div><h4>Explore</h4><ul><li><a href="bikes.html">Bikes</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div><h4>Contact</h4><ul><li>hello@voltride.com</li><li>09823561471</li><li>Malaybalay City, Bukidnon</li></ul></div>
+        <div><h4>Follow</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">Twitter</a></li><li><a href="#">YouTube</a></li></ul></div>
+      </div>
+      <div class="copyright">© 2026 VoltRide. All rights reserved.</div>
+    </div>
+  </footer>
+</body>
+</html>

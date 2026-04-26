@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bikes — VoltRide</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    .hidden {
+      display: none;
+    }
+
+    .details-btn {
+      margin-top: 10px;
+      padding: 8px 14px;
+      border: 1px solid #6c5ce7;
+      background: transparent;
+      color: #6c5ce7;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: 0.3s;
+    }
+
+    .details-btn:hover {
+      background: #6c5ce7;
+      color: #fff;
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo"><span class="logo-mark">⚡</span> VOLTRIDE</a>
+
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="bikes.html" class="active">Bikes</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <a href="bikes.html" class="btn btn-primary">Shop Now</a>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="page-head">
+    <span class="eyebrow">The Collection</span>
+    <h1>Pick your ride.</h1>
+    <p>Three bikes. Zero compromises. Every model is engineered for a specific kind of rider — find yours below.</p>
+  </div>
+
+  <!-- URBAN GLIDE -->
+  <article class="bike-row">
+    <div class="bike-row-img">
+      <img src="bike-urban.jpg" alt="Urban Glide" />
+    </div>
+
+    <div>
+      <span class="eyebrow">City commuter, redefined.</span>
+      <h2>Urban Glide</h2>
+
+      <p class="desc">Cut through traffic with stealth and ease.</p>
+
+      <button class="details-btn" onclick="toggle('urban')">Details</button>
+
+      <div id="urban" class="hidden">
+        <div class="specs">
+          <div class="spec">🔋 Range: 75 mi</div>
+          <div class="spec">⏱ Speed: 28 mph</div>
+          <div class="spec">⚡ Motor: 500W Mid-Drive</div>
+          <div class="spec">⚖ Weight: 48 lb</div>
+        </div>
+
+        <div class="price-box">
+          <div class="price-amount">₱139,000</div>
+
+          <!-- UPDATED -->
+          <a href="contact.html" class="btn btn-primary">Buy Now</a>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- TRAIL STORM -->
+  <article class="bike-row reverse">
+    <div class="bike-row-img">
+      <img src="bike-trail.jpg" alt="Trail Storm" />
+    </div>
+
+    <div>
+      <span class="eyebrow">Conquer any terrain.</span>
+      <h2>Trail Storm</h2>
+
+      <p class="desc">Built for backcountry punishment.</p>
+
+      <button class="details-btn" onclick="toggle('trail')">Details</button>
+
+      <div id="trail" class="hidden">
+        <div class="specs">
+          <div class="spec">🔋 Range: 60 mi</div>
+          <div class="spec">⏱ Speed: 32 mph</div>
+          <div class="spec">⚡ Motor: 750W Bafang</div>
+          <div class="spec">⚖ Weight: 62 lb</div>
+        </div>
+
+        <div class="price-box">
+          <div class="price-amount">₱219,000</div>
+
+          <!-- UPDATED -->
+          <a href="contact.html" class="btn btn-primary">Buy Now</a>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- FOLD X -->
+  <article class="bike-row">
+    <div class="bike-row-img">
+      <img src="bike-folding.jpg" alt="Fold X" />
+    </div>
+
+    <div>
+      <span class="eyebrow">Big power. Small footprint.</span>
+      <h2>Fold X</h2>
+
+      <p class="desc">Folds in 8 seconds. Fits anywhere.</p>
+
+      <button class="details-btn" onclick="toggle('fold')">Details</button>
+
+      <div id="fold" class="hidden">
+        <div class="specs">
+          <div class="spec">🔋 Range: 45 mi</div>
+          <div class="spec">⏱ Speed: 20 mph</div>
+          <div class="spec">⚡ Motor: 350W Hub</div>
+          <div class="spec">⚖ Weight: 38 lb</div>
+        </div>
+
+        <div class="price-box">
+          <div class="price-amount">₱99,000</div>
+
+          <!-- UPDATED -->
+          <a href="contact.html" class="btn btn-primary">Buy Now</a>
+        </div>
+      </div>
+    </div>
+  </article>
+
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo"><span class="logo-mark">⚡</span> VOLTRIDE</div>
+        <p class="tagline">Premium electric bikes built to outlast the ride.</p>
+      </div>
+
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="bikes.html">Bikes</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>hello@voltride.com</li>
+          <li>09823561471</li>
+          <li>Malaybalay City, Bukidnon</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Twitter</a></li>
+          <li><a href="#">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="copyright">© 2026 VoltRide. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+function toggle(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle("hidden");
+}
+</script>
+
+</body>
+</html>
